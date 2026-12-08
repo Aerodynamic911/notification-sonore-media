@@ -1,0 +1,70 @@
+name: Meta publish (Notification Sonore)
+
+# Publishes job files in .github/meta/jobs/ (branch main) to the Facebook Page and
+# Instagram of Notification Sonore when they have no result yet in .github/meta/results/.
+# Facebook posts are scheduled at Facebook as soon as the job is seen (10 min to 29 days ahead).
+# Instagram cannot be scheduled through the API: a run every 30 min picks the
+# Instagram jobs due within the next 40 min and publishes them at the exact time.
+# Pushes made by Claude do not start workflows: Claude starts it with "Run workflow".
+# publish_at is UTC. Winter (Paris = UTC+1): 18:30 Paris = 17:30Z.
+on:
+  schedule:
+    - cron: "5,35 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/meta/jobs/**"
+  workflow_dispatch:
+
+concurrency:
+  group: meta-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: .github
+      - name: Pending jobs?
+        id: scan
+        run: |
+          n=0
+          for f in .github/meta/jobs/*.json; do
+            [ -e "$f" ] || continue
+            [ -e ".github/meta/results/$(basename "$f")" ] || n=$((n+1))
+          done
+          echo "pending=$n" >> "$GITHUB_OUTPUT"
+          echo "pending jobs: $n"
+      - uses: actions/setup-python@v5
+        if: steps.scan.outputs.pending != '0'
+        with:
+          python-version: "3.12"
+      - if: steps.scan.outputs.pending != '0'
+        run: pip install --quiet requests
+      - name: Publish due jobs
+        if: steps.scan.outputs.pending != '0'
+        env:
+          META_PUBLISH_TOKEN_NS: ${{ secrets.META_PUBLISH_TOKEN_NS }}
+        run: |
+          status=0
+          python .github/meta/publish.py || status=1
+          git config user.name "notification-sonore-publish"
+          git config user.email "actions@users.noreply.github.com"
+          git add .github/meta/results
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Meta publish results [skip ci]"
+            for i in 1 2 3 4 5; do
+              git fetch --quiet --depth=20 origin main && git rebase --quiet origin/main && git push --quiet origin HEAD:main && break
+              sleep $((i * 5))
+            done
+          fi
+          exit $status
