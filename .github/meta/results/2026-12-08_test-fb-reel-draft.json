@@ -1,0 +1,14 @@
+{
+  "job": "2026-12-08_test-fb-reel-draft.json",
+  "network": "facebook",
+  "type": "reel",
+  "publish_at": null,
+  "started": "2026-12-08T19:56:02Z",
+  "page": "Notification-Sonore",
+  "instagram": "@notification_sonore",
+  "fb_video_id": "1007210785306401",
+  "url": "https://www.facebook.com/reel/1007210785306401",
+  "state": "DRAFT",
+  "status": "ok",
+  "finished": "2026-12-08T19:56:14Z"
+}

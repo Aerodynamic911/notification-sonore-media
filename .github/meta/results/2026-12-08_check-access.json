@@ -1,0 +1,22 @@
+{
+  "job": "2026-12-08_check-access.json",
+  "network": "facebook",
+  "type": "check",
+  "publish_at": null,
+  "started": "2026-12-08T19:56:01Z",
+  "page": "Notification-Sonore",
+  "instagram": "@notification_sonore",
+  "page_id": "788565991007676",
+  "ig_user_id": "17841477049614068",
+  "ig_quota": [
+    {
+      "quota_usage": 0,
+      "config": {
+        "quota_total": 100,
+        "quota_duration": 86400
+      }
+    }
+  ],
+  "status": "ok",
+  "finished": "2026-12-08T19:56:02Z"
+}
