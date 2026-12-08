@@ -1,0 +1,8 @@
+{
+  "job": "2026-12-09_mon-coeur-en-feu-test-prive.json",
+  "metricool_id": 447642170,
+  "started": "2026-12-08T19:11:55Z",
+  "status": "error",
+  "error": "token refresh failed: HTTP 401 invalid_client The OAuth client was not found.",
+  "finished": "2026-12-08T19:11:55Z"
+}
