@@ -1,0 +1,70 @@
+name: YouTube publish (Notification Sonore)
+
+# Sends every job of .github/publish/jobs/ (branch main) that has no result
+# yet in .github/publish/results/, then commits the result on main.
+# Pushes made by Claude do not start workflows, so this also runs every hour
+# (and can be started by hand with "Run workflow").
+# Only .github/ is checked out: the videos are downloaded by their raw URL.
+on:
+  schedule:
+    - cron: "19 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/publish/jobs/**"
+  workflow_dispatch:
+
+concurrency:
+  group: youtube-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: .github
+      - name: Pending jobs?
+        id: scan
+        run: |
+          n=0
+          for f in .github/publish/jobs/*.json; do
+            [ -e "$f" ] || continue
+            [ -e ".github/publish/results/$(basename "$f")" ] || n=$((n+1))
+          done
+          echo "pending=$n" >> "$GITHUB_OUTPUT"
+          echo "pending jobs: $n"
+      - uses: actions/setup-python@v5
+        if: steps.scan.outputs.pending != '0'
+        with:
+          python-version: "3.12"
+      - if: steps.scan.outputs.pending != '0'
+        run: pip install --quiet requests
+      - name: Upload new jobs
+        if: steps.scan.outputs.pending != '0'
+        env:
+          YT_UPLOAD_CLIENT_ID: ${{ secrets.YT_UPLOAD_CLIENT_ID }}
+          YT_UPLOAD_CLIENT_SECRET: ${{ secrets.YT_UPLOAD_CLIENT_SECRET }}
+          YT_UPLOAD_REFRESH_TOKEN: ${{ secrets.YT_UPLOAD_REFRESH_TOKEN }}
+        run: |
+          status=0
+          python .github/publish/upload.py || status=1
+          git config user.name "notification-sonore-publish"
+          git config user.email "actions@users.noreply.github.com"
+          git add .github/publish/results
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "YouTube publish results [skip ci]"
+            for i in 1 2 3 4 5; do
+              git fetch --quiet --depth=20 origin main && git rebase --quiet origin/main && git push --quiet origin HEAD:main && break
+              sleep $((i * 5))
+            done
+          fi
+          exit $status
