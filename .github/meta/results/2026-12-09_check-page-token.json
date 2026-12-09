@@ -1,0 +1,51 @@
+{
+  "job": "2026-12-09_check-page-token.json",
+  "network": "facebook",
+  "type": "check",
+  "publish_at": null,
+  "started": "2026-12-09T20:15:45Z",
+  "page": "Notification-Sonore",
+  "instagram": "@notification_sonore",
+  "page_id": "788565991007676",
+  "ig_user_id": "17841477049614068",
+  "ig_quota": [
+    {
+      "quota_usage": 1,
+      "config": {
+        "quota_total": 100,
+        "quota_duration": 86400
+      }
+    }
+  ],
+  "token": {
+    "secret_kind": "user token",
+    "valid": true,
+    "type": "USER",
+    "app": "Channel Publisher",
+    "app_id": "1485833153193181",
+    "expires": "never",
+    "data_access_expires": "2027-03-09T20:07:51Z",
+    "scopes": [
+      "read_insights",
+      "pages_show_list",
+      "business_management",
+      "pages_messaging",
+      "instagram_basic",
+      "instagram_manage_comments",
+      "instagram_manage_insights",
+      "instagram_content_publish",
+      "instagram_manage_messages",
+      "pages_read_engagement",
+      "pages_manage_metadata",
+      "pages_read_user_content",
+      "pages_manage_posts",
+      "pages_manage_engagement",
+      "instagram_manage_events",
+      "instagram_manage_contents",
+      "instagram_manage_engagement",
+      "public_profile"
+    ]
+  },
+  "status": "ok",
+  "finished": "2026-12-09T20:15:45Z"
+}
