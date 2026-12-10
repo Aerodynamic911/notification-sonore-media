@@ -1,0 +1,25 @@
+{
+  "job": "2026-12-10_moderation-3_ig.json",
+  "network": "instagram",
+  "type": "comments",
+  "publish_at": null,
+  "started": "2026-12-10T21:57:24Z",
+  "page": "Notification-Sonore",
+  "instagram": "@notification_sonore",
+  "actions": [
+    {
+      "id": "18169575580490936",
+      "do": "hide",
+      "status": "error",
+      "error": "HTTP 400 GraphMethodException code 100/33: Unsupported post request. Object with ID '18169575580490936' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
+    },
+    {
+      "id": "17877777447600466",
+      "do": "hide",
+      "status": "ok"
+    }
+  ],
+  "failed": 1,
+  "status": "ok",
+  "finished": "2026-12-10T21:57:27Z"
+}
