@@ -28,6 +28,18 @@ Job file (JSON):
   "share_to_feed": true,                   IG reel only, default true
   "first_comment": "..."                   IG only, optional comment posted right after
 }
+
+Comment moderation job (handled at once, publish_at ignored):
+{
+  "network": "instagram" | "facebook",
+  "type": "comments",
+  "actions": [
+    {"id": "<comment id>", "do": "hide"},            hide (IG: hide=true, FB: is_hidden=true)
+    {"id": "<comment id>", "do": "unhide"},
+    {"id": "<comment id>", "do": "reply", "message": "..."}
+  ]
+}
+Each action gets its own line in the result (ok or error); one failure does not stop the others.
 """
 import json, os, sys, time, pathlib, datetime as dt
 import requests
@@ -212,7 +224,7 @@ def ig_publish(token, ig_id, job, at):
 def due(job):
     """True if the job must be handled in this run."""
     at = when(job)
-    if job.get("type") == "check" or at is None:
+    if job.get("type") in ("check", "comments") or at is None:
         return True
     ahead = (at - NOW()).total_seconds()
     if job["network"] == "facebook":
@@ -234,6 +246,33 @@ def token_info(secret, kind):
     return out
 
 
+def moderate(token, job):
+    """Hide / unhide / reply to comments of our own posts. Never deletes anything."""
+    ig = job["network"] == "instagram"
+    out, errors = [], 0
+    for a in job.get("actions", []):
+        cid, do = str(a["id"]), a.get("do")
+        line = {"id": cid, "do": do}
+        try:
+            if do in ("hide", "unhide"):
+                flag = "true" if do == "hide" else "false"
+                call("POST", cid, token, **({"hide": flag} if ig else {"is_hidden": flag}))
+            elif do == "reply":
+                edge = "replies" if ig else "comments"
+                line["reply_id"] = call("POST", f"{cid}/{edge}", token, message=a["message"])["id"]
+            else:
+                raise GraphError(f"unknown action {do!r}")
+            line["status"] = "ok"
+        except GraphError as e:
+            line["status"], line["error"] = "error", str(e)[:400]
+            errors += 1
+        out.append(line)
+        time.sleep(1)
+    # no exception on failures: a job in error is re-run when its result is deleted, which would
+    # post the replies that already worked a second time. Failed lines are listed instead.
+    return {"actions": out, "failed": errors}
+
+
 def run(job_path, token, ident, info=None):
     job = json.loads(job_path.read_text())
     res = {"job": job_path.name, "network": job.get("network"), "type": job.get("type"),
@@ -244,7 +283,9 @@ def run(job_path, token, ident, info=None):
         page_id, page_name, ig_id = ident
         res["page"], res["instagram"] = page_name, "@" + IG_USERNAME
         at = when(job)
-        if job["type"] == "check":
+        if job["type"] == "comments":
+            res.update(moderate(token, job))
+        elif job["type"] == "check":
             lim = call("GET", f"{ig_id}/content_publishing_limit", token, fields="quota_usage,config")
             res.update(page_id=page_id, ig_user_id=ig_id, ig_quota=lim.get("data"), token=info or {})
         elif job["network"] == "facebook":
@@ -274,7 +315,7 @@ def main():
             continue
         job = json.loads(jp.read_text())
         if due(job):
-            todo.append(((job.get("network") == "instagram" and job.get("type") != "check"), when(job) or NOW(), jp.name, jp))
+            todo.append(((job.get("network") == "instagram" and job.get("type") not in ("check", "comments")), when(job) or NOW(), jp.name, jp))
         else:
             print(f"later: {jp.name} ({job.get('publish_at')})")
     if not todo:
