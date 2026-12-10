@@ -1,0 +1,264 @@
+{
+  "job": "2026-12-10_moderation-commentaires_ig.json",
+  "network": "instagram",
+  "type": "comments",
+  "publish_at": null,
+  "started": "2026-12-10T18:41:41Z",
+  "page": "Notification-Sonore",
+  "instagram": "@notification_sonore",
+  "actions": [
+    {
+      "id": "18363306604220576",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18090898889294425",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18110719637194915",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18016650224808369",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18360753286222713",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "17932041921179893",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18130571276005323",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18146716036612094",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "17962603767250716",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18138714595644884",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "17989261073878687",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18114697552890043",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "17955354609334032",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18117489083012995",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18115963169148648",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18400445881164743",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18147145633565402",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "17914349073519532",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18124749356516300",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18476413117141213",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18116301509595527",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "17915699193586349",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18031381781698518",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "17883772866543279",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18118136633583588",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18473164654186957",
+      "do": "hide",
+      "status": "ok"
+    },
+    {
+      "id": "18110847239569675",
+      "do": "reply",
+      "reply_id": "18493190572117416",
+      "status": "ok"
+    },
+    {
+      "id": "17973358790960365",
+      "do": "reply",
+      "reply_id": "18136022185755380",
+      "status": "ok"
+    },
+    {
+      "id": "18218562904359975",
+      "do": "reply",
+      "reply_id": "17875925766645979",
+      "status": "ok"
+    },
+    {
+      "id": "18140215762632576",
+      "do": "reply",
+      "reply_id": "18106079396545398",
+      "status": "ok"
+    },
+    {
+      "id": "18092097056286536",
+      "do": "reply",
+      "reply_id": "18388774648237073",
+      "status": "ok"
+    },
+    {
+      "id": "18431450782144791",
+      "do": "reply",
+      "reply_id": "18500644111128325",
+      "status": "ok"
+    },
+    {
+      "id": "18378861487209808",
+      "do": "reply",
+      "reply_id": "17984412618158906",
+      "status": "ok"
+    },
+    {
+      "id": "18170190586480323",
+      "do": "reply",
+      "reply_id": "18120746036157884",
+      "status": "ok"
+    },
+    {
+      "id": "18090229415306692",
+      "do": "reply",
+      "reply_id": "18117886814137453",
+      "status": "ok"
+    },
+    {
+      "id": "18134126857832513",
+      "do": "reply",
+      "reply_id": "18028327157941702",
+      "status": "ok"
+    },
+    {
+      "id": "18122757326099762",
+      "do": "reply",
+      "reply_id": "18038156510894851",
+      "status": "ok"
+    },
+    {
+      "id": "18136918852747736",
+      "do": "reply",
+      "reply_id": "17875958988645450",
+      "status": "ok"
+    },
+    {
+      "id": "18289119310273885",
+      "do": "reply",
+      "reply_id": "18124015615954575",
+      "status": "ok"
+    },
+    {
+      "id": "17910722685256594",
+      "do": "reply",
+      "status": "error",
+      "error": "HTTP 400 GraphMethodException code 100/33: Unsupported post request. Object with ID '17910722685256594' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
+    },
+    {
+      "id": "18118278679488990",
+      "do": "reply",
+      "status": "error",
+      "error": "HTTP 400 GraphMethodException code 100/33: Unsupported post request. Object with ID '18118278679488990' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
+    },
+    {
+      "id": "18093541948884470",
+      "do": "reply",
+      "status": "error",
+      "error": "HTTP 400 GraphMethodException code 100/33: Unsupported post request. Object with ID '18093541948884470' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
+    },
+    {
+      "id": "18300762193262654",
+      "do": "reply",
+      "status": "error",
+      "error": "HTTP 400 GraphMethodException code 100/33: Unsupported post request. Object with ID '18300762193262654' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
+    },
+    {
+      "id": "18070806233370904",
+      "do": "reply",
+      "status": "error",
+      "error": "HTTP 400 GraphMethodException code 100/33: Unsupported post request. Object with ID '18070806233370904' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
+    },
+    {
+      "id": "17884463373286178",
+      "do": "reply",
+      "status": "error",
+      "error": "HTTP 400 GraphMethodException code 100/33: Unsupported post request. Object with ID '17884463373286178' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
+    },
+    {
+      "id": "18108257062722198",
+      "do": "reply",
+      "status": "error",
+      "error": "HTTP 400 GraphMethodException code 100/33: Unsupported post request. Object with ID '18108257062722198' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
+    }
+  ],
+  "failed": 7,
+  "status": "ok",
+  "finished": "2026-12-10T18:43:05Z"
+}
