@@ -1,0 +1,19 @@
+{
+  "job": "2026-12-11_moderation-2_ig.json",
+  "network": "instagram",
+  "type": "comments",
+  "publish_at": null,
+  "started": "2026-12-11T08:30:32Z",
+  "page": "Notification-Sonore",
+  "instagram": "@notification_sonore",
+  "actions": [
+    {
+      "id": "18154049254566818",
+      "do": "hide",
+      "status": "ok"
+    }
+  ],
+  "failed": 0,
+  "status": "ok",
+  "finished": "2026-12-11T08:30:34Z"
+}
