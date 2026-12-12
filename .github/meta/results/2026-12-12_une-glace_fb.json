@@ -1,0 +1,14 @@
+{
+  "job": "2026-12-12_une-glace_fb.json",
+  "network": "facebook",
+  "type": "reel",
+  "publish_at": "2026-12-12T17:00:00Z",
+  "started": "2026-12-12T08:27:03Z",
+  "page": "Notification-Sonore",
+  "instagram": "@notification_sonore",
+  "fb_video_id": "4072441883049467",
+  "url": "https://www.facebook.com/reel/4072441883049467",
+  "state": "SCHEDULED",
+  "status": "ok",
+  "finished": "2026-12-12T08:27:17Z"
+}
