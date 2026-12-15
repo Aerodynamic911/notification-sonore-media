@@ -1,0 +1,16 @@
+{
+ "network": "instagram",
+ "type": "comments",
+ "note": "Validé par Julien le 15/12 (Veille NS 21h) : 2 = réponse à lya_ctln0503, 3 = masquer claudy_fufu (1 ignoré).",
+ "actions": [
+  {
+   "id": "18040502774853817",
+   "do": "reply",
+   "message": "@lya_ctln0503 Bienvenue sur notre île 🏝 Merci beaucoup 💙"
+  },
+  {
+   "id": "18163858345509912",
+   "do": "hide"
+  }
+ ]
+}
