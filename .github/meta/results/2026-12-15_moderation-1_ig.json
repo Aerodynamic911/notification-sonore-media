@@ -1,0 +1,25 @@
+{
+  "job": "2026-12-15_moderation-1_ig.json",
+  "network": "instagram",
+  "type": "comments",
+  "publish_at": null,
+  "started": "2026-12-15T21:37:12Z",
+  "page": "Notification-Sonore",
+  "instagram": "@notification_sonore",
+  "actions": [
+    {
+      "id": "18040502774853817",
+      "do": "reply",
+      "status": "error",
+      "error": "HTTP 400 OAuthException code 24/2207007: The requested resource does not exist"
+    },
+    {
+      "id": "18163858345509912",
+      "do": "hide",
+      "status": "ok"
+    }
+  ],
+  "failed": 1,
+  "status": "ok",
+  "finished": "2026-12-15T21:37:16Z"
+}
